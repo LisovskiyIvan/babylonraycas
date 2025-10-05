@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RayCasts - Babylon.js Demo</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+      #renderCanvas {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      .loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 18px;
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading" id="loading">
+      Загрузка RayCaster WASM модуля...
+    </div>
+    <canvas id="renderCanvas"></canvas>
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+      // Скрываем загрузочный экран после инициализации
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const loading = document.getElementById('loading');
+          if (loading) {
+            loading.style.display = 'none';
+          }
+        }, 3000);
+      });
+      
+      // Диагностика ошибок
+      window.addEventListener('error', (event) => {
+        console.error('Глобальная ошибка:', event.error);
+        const loading = document.getElementById('loading');
+        if (loading) {
+          loading.innerHTML = `
+            <div style="color: red;">
+              <h3>Ошибка загрузки</h3>
+              <p>${event.error.message}</p>
+              <p>Проверьте консоль браузера для подробностей</p>
+            </div>
+          `;
+        }
+      });
+      
+      window.addEventListener('unhandledrejection', (event) => {
+        console.error('Необработанное отклонение промиса:', event.reason);
+      });
+    </script>
+  </body>
+</html>

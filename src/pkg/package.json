@@ -1,0 +1,15 @@
+{
+  "name": "raycasts",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "raycasts_bg.wasm",
+    "raycasts.js",
+    "raycasts.d.ts"
+  ],
+  "main": "raycasts.js",
+  "types": "raycasts.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

@@ -273,6 +273,9 @@ export class BabylonUtils {
             <h3 style="margin: 0 0 10px 0; color: #4CAF50;">RayCaster Demo - ${sceneType}</h3>
             <div id="raycast-info">
                 <p>Кликните по объектам для ray casting</p>
+                <p><strong>Двойной клик</strong> по мешу для анимации</p>
+                <p><strong>RayCaster</strong> автоматически обновляется при движении</p>
+                <p>Используйте кнопки внизу для управления</p>
                 <p>Используйте мышь для поворота камеры</p>
                 <p>Колесо мыши для масштабирования</p>
             </div>
@@ -314,29 +317,82 @@ export class BabylonUtils {
         buttonPanel.style.left = '10px';
         buttonPanel.style.zIndex = '1000';
 
-        const createButton = (text: string, onClick: () => void) => {
+        const createButton = (text: string, onClick: () => void, color: string = '#4CAF50') => {
             const button = document.createElement('button');
             button.textContent = text;
             button.style.margin = '5px';
             button.style.padding = '8px 16px';
-            button.style.background = '#4CAF50';
+            button.style.background = color;
             button.style.color = 'white';
             button.style.border = 'none';
             button.style.borderRadius = '4px';
             button.style.cursor = 'pointer';
+            button.style.fontSize = '12px';
             button.addEventListener('click', onClick);
             return button;
         };
 
-        buttonPanel.appendChild(createButton('Тест производительности', () => {
-            // Эта функция будет реализована в main.ts
-            console.log('Тест производительности');
-        }));
+        // Создаем группу кнопок для анимации
+        const animationGroup = document.createElement('div');
+        animationGroup.style.marginBottom = '10px';
+        animationGroup.style.padding = '5px';
+        animationGroup.style.background = 'rgba(0, 0, 0, 0.3)';
+        animationGroup.style.borderRadius = '5px';
+        animationGroup.style.border = '1px solid #4CAF50';
 
-        buttonPanel.appendChild(createButton('Очистить визуализацию', () => {
-            // Эта функция будет реализована в main.ts
-            console.log('Очистка визуализации');
-        }));
+        const animationTitle = document.createElement('div');
+        animationTitle.textContent = 'Анимация мешей:';
+        animationTitle.style.color = '#4CAF50';
+        animationTitle.style.fontWeight = 'bold';
+        animationTitle.style.marginBottom = '5px';
+        animationTitle.style.fontSize = '14px';
+        animationGroup.appendChild(animationTitle);
+
+        // Кнопки для анимации каждого меша
+        animationGroup.appendChild(createButton('🎯 Сфера', () => {
+            if (window.meshAnimator) {
+                window.meshAnimator.toggleAnimation('sphere');
+            }
+        }, '#2196F3'));
+
+        animationGroup.appendChild(createButton('📦 Коробка', () => {
+            if (window.meshAnimator) {
+                window.meshAnimator.toggleAnimation('box');
+            }
+        }, '#FF9800'));
+
+        animationGroup.appendChild(createButton('🔵 Цилиндр', () => {
+            if (window.meshAnimator) {
+                window.meshAnimator.toggleAnimation('cylinder');
+            }
+        }, '#9C27B0'));
+
+        animationGroup.appendChild(createButton('⏹️ Стоп все', () => {
+            if (window.meshAnimator) {
+                window.meshAnimator.clearAll();
+            }
+        }, '#f44336'));
+
+        animationGroup.appendChild(createButton('🔄 Обновить RayCaster', () => {
+            if (window.meshAnimator) {
+                window.meshAnimator.forceUpdateRayCaster();
+            }
+        }, '#FF5722'));
+
+        buttonPanel.appendChild(animationGroup);
+
+        // Создаем кнопки с ID для последующего подключения обработчиков
+        const perfButton = createButton('Тест производительности', () => {
+            console.log('Тест производительности - обработчик не подключен');
+        });
+        perfButton.id = 'performance-test-button';
+        buttonPanel.appendChild(perfButton);
+
+        const clearButton = createButton('Очистить визуализацию', () => {
+            console.log('Очистка визуализации - обработчик не подключен');
+        });
+        clearButton.id = 'clear-visualization-button';
+        buttonPanel.appendChild(clearButton);
 
         // Кнопка переключения сцен
         const urlParams = new URLSearchParams(window.location.search);
